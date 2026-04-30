@@ -20,9 +20,12 @@ position = Vector2(0, -280)
 [node name="Player" parent="." unique_id=624204828 instance=ExtResource("1_ig7tw")]
 unique_name_in_owner = true
 position = Vector2(-202, -169)
+speed = 300.0
+jump_force = -600.0
 
 [node name="Enemy" parent="." unique_id=490370468 instance=ExtResource("2_0xm2m")]
 position = Vector2(509, -49)
+speed = 100.0
 
 [node name="Platform" parent="." unique_id=443868381 instance=ExtResource("3_1bvp3")]
 position = Vector2(-198, -111)

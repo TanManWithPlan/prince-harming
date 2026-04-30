@@ -3,9 +3,8 @@
 [ext_resource type="Script" uid="uid://bgv7dyo7guc18" path="res://enemies/enemy.gd" id="1_7k104"]
 [ext_resource type="Texture2D" uid="uid://cteu5o07j8qk4" path="res://box.png" id="2_4gyqm"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7dm0k"]
-radius = 32.0
-height = 96.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7frlh"]
+size = Vector2(32, 96)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ig7tw"]
 animations = [{
@@ -22,7 +21,7 @@ animations = [{
 script = ExtResource("1_7k104")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1258201182]
-shape = SubResource("CapsuleShape2D_7dm0k")
+shape = SubResource("RectangleShape2D_7frlh")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=665103988]
 position = Vector2(0, -9.536743e-07)
