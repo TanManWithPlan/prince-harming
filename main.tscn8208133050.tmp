@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dlip5xm0wntup"]
+
+[ext_resource type="PackedScene" uid="uid://dsbrgyticetva" path="res://player/player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://dk1jv3k30x7bt" path="res://enemies/enemy.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cy2p7ip77pnjm" path="res://environment/platform.tscn" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://cteu5o07j8qk4" path="res://box.png" id="3_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(149, 600)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ig7tw"]
+
+[node name="Root" type="Node" unique_id=1841073529]
+
+[node name="WaveHandler" type="Node" parent="." unique_id=1398289405]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2127333902]
+position = Vector2(0, -280)
+
+[node name="Player" parent="." unique_id=624204828 instance=ExtResource("1_ig7tw")]
+unique_name_in_owner = true
+position = Vector2(-202, -169)
+speed = 300.0
+jump_force = -600.0
+
+[node name="Enemy" parent="." unique_id=490370468 instance=ExtResource("2_0xm2m")]
+position = Vector2(509, -49)
+speed = 100.0
+jump_force = null
+
+[node name="Platform" parent="." unique_id=443868381 instance=ExtResource("3_1bvp3")]
+position = Vector2(-198, -111)
+
+[node name="Platform2" parent="." unique_id=705425452 instance=ExtResource("3_1bvp3")]
+position = Vector2(264, -111)
+
+[node name="Platform3" parent="." unique_id=952358573 instance=ExtResource("3_1bvp3")]
+position = Vector2(19, -235)
+
+[node name="Platform4" parent="." unique_id=2090350251 instance=ExtResource("3_1bvp3")]
+position = Vector2(-198, -383)
+
+[node name="Platform5" parent="." unique_id=774489596 instance=ExtResource("3_1bvp3")]
+position = Vector2(264, -383)
+
+[node name="Tower" type="StaticBody2D" parent="." unique_id=1157518350]
+position = Vector2(-542, -257)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Tower" unique_id=742117135]
+position = Vector2(31.5, -17)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Tower" unique_id=1293665496]
+self_modulate = Color(0.7469797, 0.74697965, 0.74697965, 1)
+position = Vector2(23, 38)
+scale = Vector2(5.391, 15)
+texture = ExtResource("3_h2yge")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=755594190]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1429933929]
+shape = SubResource("WorldBoundaryShape2D_ig7tw")
+
+[node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=1322004617]
+self_modulate = Color(0.5372549, 1, 0.5254902, 1)
+position = Vector2(0, 32)
+scale = Vector2(40, 2)
+texture = ExtResource("3_h2yge")
