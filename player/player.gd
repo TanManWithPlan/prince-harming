@@ -12,6 +12,13 @@ const PLATFORM_MASK := 4
 const PLAYER_MASK := 1
 const ENEMY_MASK := 2
 
+@onready var health: Health = $Health
+
+
+func _ready() -> void:
+	health.on_die.connect(_die)
+
+
 func _physics_process(delta: float) -> void:
 	
 	if not is_on_floor():
@@ -50,3 +57,11 @@ func _physics_process(delta: float) -> void:
 		set_collision_mask_value(ENEMY_MASK, false)
 	
 	move_and_slide()
+
+
+func _die():
+	queue_free()
+
+
+func receive_attack(attack: Attack):
+	health.damage(attack.damage)

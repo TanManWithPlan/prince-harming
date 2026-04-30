@@ -5,7 +5,15 @@ class_name Enemy
 @export var jump_force = -600.0
 @export_enum("Tower", "Player") var target_mode = "Tower"
 
+
 @onready var player: CharacterBody2D = %Player
+@onready var health: Health = %Health
+
+var impact: Vector2
+
+
+func _ready() -> void:
+	health.on_die.connect(_die)
 
 
 func _physics_process(delta: float) -> void:
@@ -18,6 +26,9 @@ func _physics_process(delta: float) -> void:
 			velocity.x = -speed
 		"Player":
 			_move_to_player()
+	
+	velocity += impact
+	impact = lerp(impact, Vector2.ZERO, 50.0)
 
 	if move_and_slide():
 		for col in get_slide_collision_count():
@@ -36,4 +47,16 @@ func _move_to_player():
 
 
 func _handle_collision(collision: KinematicCollision2D):
-	pass
+	if collision.get_collider() is Tower:
+		var tower_attack = Attack.new(global_position, 10.0, 5.0, self)
+		collision.get_collider().receive_attack(tower_attack)
+
+
+func _die():
+	queue_free()
+
+
+func receive_attack(attack: Attack):
+	health.damage(attack.damage)
+	var knockback_direction := (position - attack.origin).normalized()
+	impact = attack.knockback * knockback_direction

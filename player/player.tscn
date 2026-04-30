@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bavi6e1trdum0" path="res://player/player.gd" id="1_oul6g"]
 [ext_resource type="Texture2D" uid="uid://cteu5o07j8qk4" path="res://box.png" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://cp3g6vt107qt1" path="res://components/health_component.gd" id="3_g1dw6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rkbax"]
 size = Vector2(32, 96)
@@ -19,6 +20,10 @@ animations = [{
 
 [node name="Player" type="CharacterBody2D" unique_id=624204828]
 script = ExtResource("1_oul6g")
+
+[node name="Health" type="Node" parent="." unique_id=1024527542]
+script = ExtResource("3_g1dw6")
+metadata/_custom_type_script = "uid://cp3g6vt107qt1"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1985479517]
 shape = SubResource("RectangleShape2D_rkbax")

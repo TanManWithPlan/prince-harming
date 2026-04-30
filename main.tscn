@@ -4,9 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dk1jv3k30x7bt" path="res://enemies/enemy.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cy2p7ip77pnjm" path="res://environment/platform.tscn" id="3_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://cteu5o07j8qk4" path="res://box.png" id="3_h2yge"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
-size = Vector2(149, 600)
+[ext_resource type="PackedScene" uid="uid://k8is1jt04iag" path="res://environment/tower.tscn" id="4_lquwl"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ig7tw"]
 
@@ -25,12 +23,25 @@ speed = 300.0
 jump_force = -800.0
 
 [node name="Enemy" parent="." unique_id=490370468 instance=ExtResource("2_0xm2m")]
-position = Vector2(509, -49)
+position = Vector2(-202, -43)
 collision_layer = 2
 collision_mask = 30
 speed = 100.0
 jump_force = -800.0
-target_mode = "Player"
+
+[node name="Enemy2" parent="." unique_id=1523510306 instance=ExtResource("2_0xm2m")]
+position = Vector2(10, -48)
+collision_layer = 2
+collision_mask = 30
+speed = 100.0
+jump_force = -800.0
+
+[node name="Enemy3" parent="." unique_id=248313956 instance=ExtResource("2_0xm2m")]
+position = Vector2(252, -49)
+collision_layer = 2
+collision_mask = 30
+speed = 100.0
+jump_force = -800.0
 
 [node name="Platform" parent="." unique_id=443868381 instance=ExtResource("3_1bvp3")]
 position = Vector2(-198, -111)
@@ -57,26 +68,19 @@ position = Vector2(264, -383)
 collision_layer = 8
 collision_mask = 3
 
-[node name="Tower" type="StaticBody2D" parent="." unique_id=1157518350]
+[node name="Tower" parent="." unique_id=789390287 instance=ExtResource("4_lquwl")]
 position = Vector2(-542, -257)
-collision_layer = 4
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Tower" unique_id=742117135]
-position = Vector2(31.5, -17)
-shape = SubResource("RectangleShape2D_1bvp3")
-
-[node name="Sprite2D" type="Sprite2D" parent="Tower" unique_id=1293665496]
-self_modulate = Color(0.7469797, 0.74697965, 0.74697965, 1)
-position = Vector2(23, 38)
-scale = Vector2(5.391, 15)
-texture = ExtResource("3_h2yge")
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=755594190]
 collision_layer = 16
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1429933929]
+[node name="Bottom" type="CollisionShape2D" parent="Floor" unique_id=1429933929]
+shape = SubResource("WorldBoundaryShape2D_ig7tw")
+
+[node name="Left" type="CollisionShape2D" parent="Floor" unique_id=1926955776]
+position = Vector2(-576, -406)
+rotation = 1.5707964
 shape = SubResource("WorldBoundaryShape2D_ig7tw")
 
 [node name="Sprite2D" type="Sprite2D" parent="Floor" unique_id=1322004617]
