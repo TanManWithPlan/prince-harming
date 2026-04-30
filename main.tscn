@@ -20,31 +20,47 @@ position = Vector2(0, -280)
 [node name="Player" parent="." unique_id=624204828 instance=ExtResource("1_ig7tw")]
 unique_name_in_owner = true
 position = Vector2(-202, -169)
+collision_mask = 30
 speed = 300.0
-jump_force = -600.0
+jump_force = -800.0
 
 [node name="Enemy" parent="." unique_id=490370468 instance=ExtResource("2_0xm2m")]
 position = Vector2(509, -49)
+collision_layer = 2
+collision_mask = 30
 speed = 100.0
+jump_force = -800.0
 target_mode = "Player"
 
 [node name="Platform" parent="." unique_id=443868381 instance=ExtResource("3_1bvp3")]
 position = Vector2(-198, -111)
+collision_layer = 8
+collision_mask = 3
 
 [node name="Platform2" parent="." unique_id=705425452 instance=ExtResource("3_1bvp3")]
 position = Vector2(264, -111)
+collision_layer = 8
+collision_mask = 3
 
 [node name="Platform3" parent="." unique_id=952358573 instance=ExtResource("3_1bvp3")]
 position = Vector2(19, -235)
+collision_layer = 8
+collision_mask = 3
 
 [node name="Platform4" parent="." unique_id=2090350251 instance=ExtResource("3_1bvp3")]
 position = Vector2(-198, -383)
+collision_layer = 8
+collision_mask = 3
 
 [node name="Platform5" parent="." unique_id=774489596 instance=ExtResource("3_1bvp3")]
 position = Vector2(264, -383)
+collision_layer = 8
+collision_mask = 3
 
 [node name="Tower" type="StaticBody2D" parent="." unique_id=1157518350]
 position = Vector2(-542, -257)
+collision_layer = 4
+collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Tower" unique_id=742117135]
 position = Vector2(31.5, -17)
@@ -57,6 +73,8 @@ scale = Vector2(5.391, 15)
 texture = ExtResource("3_h2yge")
 
 [node name="Floor" type="StaticBody2D" parent="." unique_id=755594190]
+collision_layer = 16
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1429933929]
 shape = SubResource("WorldBoundaryShape2D_ig7tw")
