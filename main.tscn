@@ -43,6 +43,14 @@ collision_mask = 30
 speed = 100.0
 jump_force = -800.0
 
+[node name="EnemyTargettingPlayer" parent="." unique_id=135724230 instance=ExtResource("2_0xm2m")]
+position = Vector2(510, -81)
+collision_layer = 2
+collision_mask = 30
+speed = 100.0
+jump_force = -800.0
+target_mode = "Player"
+
 [node name="Platform" parent="." unique_id=443868381 instance=ExtResource("3_1bvp3")]
 position = Vector2(-198, -111)
 collision_layer = 8

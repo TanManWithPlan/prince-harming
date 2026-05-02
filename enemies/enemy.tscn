@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bgv7dyo7guc18" path="res://enemies/enemy.gd" id="1_7k104"]
 [ext_resource type="Texture2D" uid="uid://cteu5o07j8qk4" path="res://box.png" id="2_4gyqm"]
 [ext_resource type="Script" uid="uid://cp3g6vt107qt1" path="res://components/health_component.gd" id="2_orwns"]
+[ext_resource type="PackedScene" uid="uid://bx8wbrassqfmd" path="res://components/temporary_healthbar.tscn" id="4_a6vjd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7frlh"]
 size = Vector2(32, 96)
@@ -32,3 +33,10 @@ shape = SubResource("RectangleShape2D_7frlh")
 position = Vector2(0, -9.536743e-07)
 scale = Vector2(1, 2.9375)
 sprite_frames = SubResource("SpriteFrames_ig7tw")
+
+[node name="Temporary Healthbar" parent="." unique_id=247992573 node_paths=PackedStringArray("healthBar") instance=ExtResource("4_a6vjd")]
+offset_left = -51.0
+offset_top = -78.0
+offset_right = 51.0
+offset_bottom = -51.0
+healthBar = NodePath("../Health")

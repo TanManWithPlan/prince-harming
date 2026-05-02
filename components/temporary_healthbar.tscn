@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bx8wbrassqfmd"]
+
+[ext_resource type="Script" uid="uid://blsjf7n0tj8ba" path="res://temporary_healthbar.gd" id="1_lmyj6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h7mmb"]
+bg_color = Color(0.011764706, 0, 0.44705883, 0.30980393)
+
+[node name="Temporary Healthbar" type="PanelContainer" unique_id=247992573]
+offset_right = 66.0
+offset_bottom = 27.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_h7mmb")
+script = ExtResource("1_lmyj6")
+
+[node name="Label" type="Label" parent="." unique_id=1493194892]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.6117647)
+text = "Health: 0.000"
+horizontal_alignment = 1
+vertical_alignment = 1
